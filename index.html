@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171714"><title>For Jeyva — All about you</title>
+<style>
+:root{--bg:#171714;--paper:#e9e2d6;--muted:#aaa397;--accent:#b78d78;--line:#45413a}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--paper);font-family:Georgia,serif}.shell{height:100dvh;width:100vw;overflow:hidden;position:relative}.track{height:100%;display:flex;transition:transform .72s cubic-bezier(.22,.75,.18,1)}.slide{height:100%;min-width:100vw;padding:clamp(26px,6vw,76px);display:flex;flex-direction:column;justify-content:center;overflow-y:auto}.kicker,.small,.nav,.hint{font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}.kicker{color:var(--accent);margin-bottom:24px}h1{font-size:clamp(52px,10vw,112px);line-height:.94;font-weight:400;letter-spacing:-.055em;margin:0 0 25px}h2{font-size:clamp(34px,6vw,66px);line-height:1.04;font-weight:400;letter-spacing:-.04em;max-width:850px;margin:0 0 24px}p{font-size:clamp(16px,2vw,20px);line-height:1.8;color:#d0c8bb;max-width:690px}.small{color:var(--muted)}.cover{background:radial-gradient(ellipse at 80% 18%,#3b3029 0,transparent 42%),var(--bg)}.rule{height:1px;background:var(--line);width:72px;margin:24px 0}.split{display:grid;grid-template-columns:1.1fr .7fr;gap:7vw;align-items:center}.note{border-left:1px solid var(--accent);padding:10px 0 10px 22px;color:var(--muted);font:12px/1.9 Arial}.playlist{max-width:620px;border:1px solid #51483f;padding:24px;background:#201f1b;border-radius:3px}.playlist h3{font-size:clamp(32px,5vw,54px);font-weight:400;margin:12px 0}.playlist .label{font:10px Arial;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}iframe{display:block;width:100%;border:0;border-radius:12px;margin-top:22px;min-width:280px}.final{background:radial-gradient(ellipse at 50% 110%,#68483e 0,transparent 50%),#171714;text-align:center;align-items:center}.bouquet-scene{width:min(82vw,390px);margin:0 auto 8px;display:grid;place-items:center}
+.bouquet-svg{display:block;width:100%;height:auto;overflow:visible}
+.stem{fill:none;stroke:#52634d;stroke-width:5;stroke-linecap:round;stroke-dasharray:260;stroke-dashoffset:260}
+.leaf{fill:#53694e;stroke:#718267;stroke-width:1.2;opacity:0;transform-box:fill-box;transform-origin:center}
+.bloom-core{opacity:0;transform:scale(.12);transform-box:fill-box;transform-origin:center}
+.wrapper{opacity:0;transform:translateY(18px)}
+.ribbon{opacity:0;transform:scale(.7);transform-box:fill-box;transform-origin:center}
+.final.is-active .stem{animation:draw-stem 1.25s ease forwards}
+.final.is-active .stem.s2{animation-delay:.12s}.final.is-active .stem.s3{animation-delay:.22s}.final.is-active .stem.s4{animation-delay:.32s}.final.is-active .stem.s5{animation-delay:.42s}
+.final.is-active .leaf{animation:leaf-pop .55s cubic-bezier(.2,.8,.2,1) forwards}
+.final.is-active .leaf.l1{animation-delay:.65s}.final.is-active .leaf.l2{animation-delay:.8s}.final.is-active .leaf.l3{animation-delay:.95s}.final.is-active .leaf.l4{animation-delay:1.05s}.final.is-active .leaf.l5{animation-delay:1.15s}
+.final.is-active .bloom-core{animation:bloom-open .85s cubic-bezier(.16,.8,.25,1) forwards}
+.final.is-active .b1 .bloom-core{animation-delay:.9s}.final.is-active .b2 .bloom-core{animation-delay:1.12s}.final.is-active .b3 .bloom-core{animation-delay:1.28s}.final.is-active .b4 .bloom-core{animation-delay:1.45s}.final.is-active .b5 .bloom-core{animation-delay:1.62s}
+.final.is-active .wrapper{animation:wrap-in .8s ease 1.8s forwards}.final.is-active .ribbon{animation:ribbon-in .55s ease 2.25s forwards}
+.final-message{max-width:570px;min-height:142px;margin:8px auto 0}
+.final-message p{font-size:clamp(14px,1.8vw,17px);line-height:1.85;max-width:none;margin:0 auto;color:#d0c8bb}
+.typing-cursor{display:inline-block;width:1px;height:1.05em;background:var(--accent);vertical-align:-.12em;margin-left:3px;animation:cursor-blink .8s steps(2,start) infinite}
+.final-signoff{font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-top:14px;opacity:0;transition:opacity .8s ease}
+.final-signoff.visible{opacity:1}
+@keyframes draw-stem{to{stroke-dashoffset:0}}
+@keyframes leaf-pop{0%{opacity:0;transform:scale(.2) rotate(-18deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes bloom-open{0%{opacity:0;transform:scale(.12) rotate(-18deg)}70%{opacity:1;transform:scale(1.08) rotate(4deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes wrap-in{to{opacity:1;transform:translateY(0)}}
+@keyframes ribbon-in{to{opacity:1;transform:scale(1)}}
+@keyframes cursor-blink{to{visibility:hidden}}.nav{position:absolute;bottom:20px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:18px;color:var(--muted);z-index:4}.nav button{background:none;color:var(--paper);border:1px solid #62584d;border-radius:50%;width:38px;height:38px;font-size:18px}.nav button:disabled{opacity:.25}.count{min-width:54px;text-align:center}.progress{position:absolute;top:0;left:0;height:2px;background:var(--accent);z-index:5;transition:width .4s}.hint{position:absolute;right:28px;top:25px;color:#8f887d;z-index:3}
+@media(max-width:650px){.slide{padding:34px 26px 86px}.split{display:block}.note{margin-top:26px}.playlist{padding:18px}.hint{top:18px}}
+@media(prefers-reduced-motion:reduce){.track{transition:none}.final.is-active .stem{stroke-dashoffset:0;animation:none}.final.is-active .leaf,.final.is-active .bloom-core,.final.is-active .wrapper,.final.is-active .ribbon{opacity:1;transform:none;animation:none}}
+
+.playlist-link{display:flex;align-items:center;gap:18px;margin-top:22px;padding:18px 20px;border:1px solid #51483f;border-radius:10px;background:linear-gradient(135deg,#292820,#1d211b);color:var(--paper);text-decoration:none;transition:transform .2s,border-color .2s}
+.playlist-link:hover{transform:translateY(-2px);border-color:#8b9b78}
+.playlist-icon{width:52px;height:52px;flex:0 0 52px;border-radius:50%;display:grid;place-items:center;background:#1ed760;color:#102313;font: bold 27px Arial}
+.playlist-link-copy{min-width:0;flex:1}
+.playlist-link-copy strong{display:block;font:16px Arial,sans-serif;margin-bottom:6px}
+.playlist-link-copy span{display:block;color:var(--muted);font:12px/1.5 Arial,sans-serif}
+.playlist-open{font:10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b8c8aa;white-space:nowrap}
+@media(max-width:520px){.playlist-link{gap:12px;padding:14px}.playlist-icon{width:44px;height:44px;flex-basis:44px}.playlist-open{font-size:9px;white-space:normal;text-align:right;max-width:72px}}
+</style></head><body><div class="shell" id="shell"><div class="progress" id="progress"></div><div class="hint">A little thing for you</div><main class="track" id="track">
+<section class="slide cover"><div class="kicker">A small place made with love</div><h1>For<br><em>Jeyva.</em></h1><div class="rule"></div><p>Some things are easier to feel than to explain. So I tried to give a few of them a place to live.</p><div class="small">A little something from Nandra · Swipe or use the arrows to continue</div></section>
+<section class="slide"><div class="kicker">01 — The kind of lucky</div><h2>I found more than a girlfriend in you.</h2><p>I don't think you realize how much your presence means to me. Having you in my life feels like having three different kinds of comfort in one person.</p><p>You're my girlfriend when I need love, my friend when I need someone to talk to, and somehow, you feel like family when the world gets a little too heavy.</p></section>
+<section class="slide split"><div><div class="kicker">02 — The little things</div><h2>With you, I don't have to rehearse being myself.</h2><p>I can tell you things without worrying about sounding stupid, being judged, or feeling like I'm asking for too much. I can talk, be quiet, be silly, or let the day get messy. I don't feel like I have to make myself easier to understand before I come to you.</p></div><div class="note">You listen.<br>You understand.<br>You make room for me.<br><br>And I hope you know I never take that for granted.</div></section>
+<section class="slide"><div class="kicker">03 — What you mean to me</div><h2>You make appreciation feel real.</h2><p>There are moments when the way you speak to me makes me stop and think, “Oh. So this is what it feels like to be appreciated.”</p><p>You know how to be my partner without ever making friendship disappear. You meet me on the same wavelength, and that means more than I know how to put into words.</p></section>
+<section class="slide"><div class="kicker">04 — On the days that feel heavy</div><h2>You don't have to be okay every day.</h2><p>If there are days when you feel tired, uncertain, or not quite enough, I want this page to remind you that you don't have to earn your place in my life by being perfect.</p><p>You deserve patience and gentleness, too. I want to be someone who gives you the same room to be human that you have given me.</p></section>
+<section class="slide"><div class="kicker">05 — A little playlist</div><h2>All about you.</h2><p>Every song in this little collection has a place here because I wanted to make something you could return to. A small corner of the internet that belongs to you.</p><div class="playlist"><div class="label">Made by Nandra, for Jeyva</div><h3>All about you</h3><div class="small">A playlist from Nandra, to you.</div><a class="playlist-link" href="https://open.spotify.com/playlist/78QMSaP09GyFVn5xASAI7K" target="_blank" rel="noopener noreferrer" aria-label="Buka playlist All about you di Spotify">
+  <span class="playlist-icon" aria-hidden="true">♫</span>
+  <span class="playlist-link-copy"><strong>Listen on Spotify</strong><span>All about you · A playlist from me, to you.</span></span>
+  <span class="playlist-open">Open playlist ↗</span>
+</a></div></section>
+<section class="slide final" id="finalSlide">
+  <div class="kicker">For you, always</div>
+  <div class="bouquet-scene" aria-label="An animated bouquet of five roses, drawn with code">
+    <svg class="bouquet-svg" viewBox="0 0 420 360" role="img" aria-labelledby="bouquetTitle bouquetDesc">
+      <title id="bouquetTitle">A bouquet of five roses for Jeyva</title>
+      <desc id="bouquetDesc">Five pink and deep red roses with green stems, leaves, a dusty pink wrapper, and a ribbon. The bouquet is drawn as vector shapes.</desc>
+      <defs>
+        <linearGradient id="wrapGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9b8ad"/><stop offset=".55" stop-color="#ad8178"/><stop offset="1" stop-color="#77554f"/></linearGradient>
+        <linearGradient id="wrapSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f0d5c8"/><stop offset="1" stop-color="#b98e83"/></linearGradient>
+        <linearGradient id="ribbonGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8c9c0"/><stop offset="1" stop-color="#a96f70"/></linearGradient>
+      </defs>
+      <g>
+        <path class="stem s1" d="M211 277 C190 220 133 177 112 112"/><path class="stem s2" d="M211 277 C190 211 173 146 166 88"/>
+        <path class="stem s3" d="M211 277 C210 205 211 130 210 69"/><path class="stem s4" d="M211 277 C233 213 255 145 270 94"/>
+        <path class="stem s5" d="M211 277 C250 224 300 171 316 122"/>
+        <path class="leaf l1" d="M165 211 C132 187 111 194 116 218 C135 231 153 225 165 211Z"/>
+        <path class="leaf l2" d="M184 180 C211 151 236 158 231 181 C213 197 197 192 184 180Z"/>
+        <path class="leaf l3" d="M238 215 C264 187 289 193 282 216 C264 232 248 226 238 215Z"/>
+        <path class="leaf l4" d="M148 158 C120 139 101 146 107 166 C124 181 140 172 148 158Z"/>
+        <path class="leaf l5" d="M276 164 C297 140 320 145 315 166 C299 181 284 176 276 164Z"/>
+      </g>
+      <g class="bloom b1" transform="translate(112 105)"><g class="bloom-core">
+        <ellipse cx="0" cy="8" rx="23" ry="17" fill="#8e4b50"/><ellipse cx="-11" cy="0" rx="13" ry="19" transform="rotate(-35 -11 0)" fill="#c47b83"/>
+        <ellipse cx="11" cy="0" rx="13" ry="19" transform="rotate(35 11 0)" fill="#d99aa0"/><ellipse cx="0" cy="-9" rx="13" ry="18" fill="#e6adb0"/>
+        <path d="M-17 5 C-16 -13 7 -22 18 -7 C25 5 13 19 0 18 C-12 18 -23 12 -17 5Z" fill="#b96470"/><path d="M-8 4 C-9 -5 4 -13 11 -5 C17 2 8 12 1 11 C-5 11 -11 8 -8 4Z" fill="#753b43"/>
+      </g></g>
+      <g class="bloom b2" transform="translate(166 80)"><g class="bloom-core">
+        <ellipse cx="0" cy="8" rx="23" ry="17" fill="#753e43"/><ellipse cx="-11" cy="0" rx="13" ry="19" transform="rotate(-35 -11 0)" fill="#a95761"/>
+        <ellipse cx="11" cy="0" rx="13" ry="19" transform="rotate(35 11 0)" fill="#c87982"/><ellipse cx="0" cy="-9" rx="13" ry="18" fill="#d98d96"/>
+        <path d="M-17 5 C-16 -13 7 -22 18 -7 C25 5 13 19 0 18 C-12 18 -23 12 -17 5Z" fill="#b76870"/><path d="M-8 4 C-9 -5 4 -13 11 -5 C17 2 8 12 1 11 C-5 11 -11 8 -8 4Z" fill="#69363e"/>
+      </g></g>
+      <g class="bloom b3" transform="translate(210 61)"><g class="bloom-core">
+        <ellipse cx="0" cy="8" rx="24" ry="18" fill="#9d5960"/><ellipse cx="-12" cy="0" rx="14" ry="20" transform="rotate(-35 -12 0)" fill="#d08b91"/>
+        <ellipse cx="12" cy="0" rx="14" ry="20" transform="rotate(35 12 0)" fill="#e6aeb0"/><ellipse cx="0" cy="-10" rx="14" ry="19" fill="#f0c2bd"/>
+        <path d="M-18 5 C-17 -14 8 -23 19 -7 C26 6 14 20 0 19 C-13 19 -24 12 -18 5Z" fill="#c87980"/><path d="M-9 4 C-10 -6 5 -14 12 -5 C18 3 8 13 1 12 C-6 12 -12 8 -9 4Z" fill="#80434a"/>
+      </g></g>
+      <g class="bloom b4" transform="translate(270 87)"><g class="bloom-core">
+        <ellipse cx="0" cy="8" rx="23" ry="17" fill="#773c43"/><ellipse cx="-11" cy="0" rx="13" ry="19" transform="rotate(-35 -11 0)" fill="#a9545f"/>
+        <ellipse cx="11" cy="0" rx="13" ry="19" transform="rotate(35 11 0)" fill="#c97880"/><ellipse cx="0" cy="-9" rx="13" ry="18" fill="#d88f96"/>
+        <path d="M-17 5 C-16 -13 7 -22 18 -7 C25 5 13 19 0 18 C-12 18 -23 12 -17 5Z" fill="#b66670"/><path d="M-8 4 C-9 -5 4 -13 11 -5 C17 2 8 12 1 11 C-5 11 -11 8 -8 4Z" fill="#68343d"/>
+      </g></g>
+      <g class="bloom b5" transform="translate(316 116)"><g class="bloom-core">
+        <ellipse cx="0" cy="8" rx="22" ry="16" fill="#8a454c"/><ellipse cx="-10" cy="0" rx="12" ry="18" transform="rotate(-35 -10 0)" fill="#bd727b"/>
+        <ellipse cx="10" cy="0" rx="12" ry="18" transform="rotate(35 10 0)" fill="#d38e95"/><ellipse cx="0" cy="-8" rx="12" ry="17" fill="#e3a8aa"/>
+        <path d="M-16 5 C-15 -12 7 -21 17 -6 C23 5 12 18 0 17 C-11 17 -21 11 -16 5Z" fill="#b45f69"/><path d="M-7 4 C-8 -5 4 -12 10 -5 C16 2 7 11 1 10 C-5 10 -10 8 -7 4Z" fill="#713840"/>
+      </g></g>
+      <g class="wrapper">
+        <path d="M92 205 L210 294 L328 205 L286 324 L134 324Z" fill="url(#wrapGrad)" stroke="#e3c3b8" stroke-opacity=".55" stroke-width="1.5"/>
+        <path d="M92 205 L210 294 L134 324Z" fill="url(#wrapSide)" opacity=".8"/><path d="M328 205 L210 294 L286 324Z" fill="#76534f" opacity=".65"/>
+        <path d="M120 222 L210 291 L300 222" fill="none" stroke="#f0d8ce" stroke-opacity=".55" stroke-width="2"/>
+        <path d="M145 315 Q210 335 275 315" fill="none" stroke="#f1d8ce" stroke-opacity=".45" stroke-width="1.5"/>
+      </g>
+      <g class="ribbon">
+        <path d="M207 285 C180 264 159 277 174 294 C184 305 198 298 210 289Z" fill="url(#ribbonGrad)" stroke="#f0d5cb" stroke-width="1"/>
+        <path d="M213 285 C239 263 260 278 245 295 C235 305 221 298 210 289Z" fill="url(#ribbonGrad)" stroke="#f0d5cb" stroke-width="1"/>
+        <path d="M205 290 L190 321 L211 311 L221 324 L216 290Z" fill="#b47d78" stroke="#e8c9c0" stroke-width="1"/>
+        <circle cx="210" cy="287" r="7" fill="#e7c5bb" stroke="#a96f70" stroke-width="1.5"/>
+      </g>
+    </svg>
+  </div>
+  <div class="final-message"><p id="typedMessage" aria-live="polite"></p><span class="typing-cursor" id="typingCursor" aria-hidden="true"></span><div class="final-signoff" id="finalSignoff">With love, Nandra.</div></div>
+</section>
+</main><nav class="nav"><button id="prev" aria-label="Previous slide">←</button><span class="count" id="count">01 / 07</span><button id="next" aria-label="Next slide">→</button></nav></div>
+<script>
+const track=document.getElementById('track'),slides=[...document.querySelectorAll('.slide')],count=document.getElementById('count'),progress=document.getElementById('progress'),prev=document.getElementById('prev'),next=document.getElementById('next');let index=0,startX=0,typingTimer=null;
+const typedMessage=document.getElementById('typedMessage'),typingCursor=document.getElementById('typingCursor'),finalSignoff=document.getElementById('finalSignoff');
+const finalWords="Thank you for letting me be a part of your life, Jeyva. I love that you include me in even the smallest things, and I love that you can always be yourself with me. So please, jangan pernah merasa harus jadi orang lain di depanku. Take care of yourself, okay? To me, you're already more than enough.";
+function startFinalTyping(){
+  if(typingTimer) clearInterval(typingTimer);
+  typedMessage.textContent='';typingCursor.style.display='inline-block';finalSignoff.classList.remove('visible');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){typedMessage.textContent=finalWords;typingCursor.style.display='none';finalSignoff.classList.add('visible');return}
+  let i=0;
+  typingTimer=setInterval(()=>{typedMessage.textContent+=finalWords.charAt(i);i++;if(i>=finalWords.length){clearInterval(typingTimer);typingTimer=null;typingCursor.style.display='none';finalSignoff.classList.add('visible')}},32);
+}
+function go(n){
+  const previousIndex=index;index=Math.max(0,Math.min(slides.length-1,n));
+  track.style.transform=`translateX(-${index*100}vw)`;
+  count.textContent=`${String(index+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`;
+  progress.style.width=`${(index+1)/slides.length*100}%`;prev.disabled=index===0;next.disabled=index===slides.length-1;
+  slides.forEach((slide,i)=>slide.classList.toggle('is-active',i===index));
+  if(index===slides.length-1 && previousIndex!==index) startFinalTyping();
+}
+prev.onclick=()=>go(index-1);next.onclick=()=>go(index+1);window.onkeydown=e=>{if(e.key==='ArrowRight')go(index+1);if(e.key==='ArrowLeft')go(index-1)};
+const shell=document.getElementById('shell');shell.addEventListener('touchstart',e=>startX=e.changedTouches[0].clientX,{passive:true});shell.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>55)go(index+(dx<0?1:-1))},{passive:true});go(0);
+</script></body></html>
